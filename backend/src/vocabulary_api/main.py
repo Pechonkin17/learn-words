@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+from vocabulary_api.api.routes.health import router as health_router
 from vocabulary_api.db.base import engine
 
 
@@ -19,8 +20,4 @@ app = FastAPI(
     version="0.1.0",
     lifespan=lifespan,
 )
-
-
-@app.get("/health")
-async def health_check():
-    return {"status": "ok"}
+app.include_router(health_router)
