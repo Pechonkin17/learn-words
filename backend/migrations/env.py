@@ -9,6 +9,7 @@ from alembic import context
 
 from vocabulary_api.core.config import settings
 from vocabulary_api.db.base import Base
+from vocabulary_api.db import models  # noqa: F401
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
