@@ -7,7 +7,7 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from alembic import context
 
-from vocabulary_api.core.config import settings
+from vocabulary_api.core.config import load_settings
 from vocabulary_api.db.base import Base
 from vocabulary_api.db import models  # noqa: F401
 
@@ -44,7 +44,7 @@ def run_migrations_offline() -> None:
     script output.
 
     """
-    url = settings.DATABASE_URL
+    url = load_settings().DATABASE_URL.get_secret_value()
     context.configure(
         url=url,
         target_metadata=target_metadata,
@@ -70,7 +70,7 @@ async def run_async_migrations() -> None:
     """
     config.set_main_option(
         "sqlalchemy.url",
-        settings.DATABASE_URL.replace("%", "%%"),
+        load_settings().DATABASE_URL.get_secret_value().replace("%", "%%"),
     )
 
     connectable = async_engine_from_config(

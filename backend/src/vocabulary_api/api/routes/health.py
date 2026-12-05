@@ -8,7 +8,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from vocabulary_api.db.base import get_session
+from vocabulary_api.db.runtime import get_session
 
 logger = logging.getLogger(__name__)
 

@@ -76,3 +76,10 @@ coverage/
 # =========================
 *.tmp
 *.swp
+
+# =========================
+# Project resources (plans and generated materials)
+# =========================
+/backend/resources/
+
+AGENTS.md
