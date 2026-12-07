@@ -1,4 +1,3 @@
-
 from datetime import datetime
 
 from sqlalchemy import (
@@ -23,6 +22,7 @@ from vocabulary_api.db.base import Base
 # ============================================================
 # USER
 # ============================================================
+
 
 class User(Base):
     __tablename__ = "users"
@@ -75,9 +75,33 @@ class User(Base):
     )
 
 
+class PendingRegistration(Base):
+    __tablename__ = "pending_registrations"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    email: Mapped[str] = mapped_column(
+        String(255), nullable=False, unique=True, index=True
+    )
+    hashed_password: Mapped[str] = mapped_column(String(255), nullable=False)
+    verification_code_hash: Mapped[str] = mapped_column(String(255), nullable=False)
+    attempt_count: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=0, server_default=text("0")
+    )
+    expires_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False
+    )
+    last_sent_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+
+
 # ============================================================
 # LANGUAGE
 # ============================================================
+
 
 class Language(Base):
     __tablename__ = "languages"
@@ -107,6 +131,7 @@ class Language(Base):
 # ============================================================
 # CATEGORY
 # ============================================================
+
 
 class Category(Base):
     __tablename__ = "categories"
@@ -162,6 +187,7 @@ class Category(Base):
 # ============================================================
 # WORD
 # ============================================================
+
 
 class Word(Base):
     __tablename__ = "words"
@@ -262,6 +288,7 @@ class Word(Base):
 # REVIEW CARD
 # ============================================================
 
+
 class ReviewCard(Base):
     __tablename__ = "review_cards"
 
@@ -355,6 +382,7 @@ class ReviewCard(Base):
 # ============================================================
 # REVIEW LOG
 # ============================================================
+
 
 class ReviewLog(Base):
     __tablename__ = "review_logs"
